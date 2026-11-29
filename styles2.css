@@ -1,0 +1,260 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+html, body {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: #ffffff;
+  color: #111111;
+  min-height: 100vh;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Logotipo Flotante Superior Izquierdo */
+.logo-container {
+  position: absolute;
+  top: 0px;
+  left: 30px;
+  z-index: 10;
+  width: 170px;
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-logo {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Cabecera Principal */
+.main-header {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Barra Superior Negra de borde a borde */
+.top-nav-bar {
+  width: 100%;
+  background-color: #000000;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 220px;
+  padding-right: 40px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-links a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: opacity 0.2s ease;
+}
+
+.nav-links a:hover {
+  opacity: 0.8;
+}
+
+.nav-divider {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 300;
+  user-select: none;
+}
+
+/* Iconos de la derecha (Carrito y Perfil) */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.header-icon-btn {
+  background: none;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-icon {
+  width: 32px;
+  height: 32px;
+}
+
+/* Franja Púrpura de borde a borde */
+.sub-banner {
+  width: 100%;
+  background-color: #4b2359;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 14px;
+}
+
+.sub-banner h1 {
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: normal;
+  letter-spacing: 0.5px;
+}
+
+/* Contenedor del Formulario */
+.login-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.login-form {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.input-field {
+  width: 100%;
+}
+
+.input-field input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid #a3a3a3;
+  font-size: 16px;
+  outline: none;
+  color: #333333;
+}
+
+.input-field input::placeholder {
+  color: #7d7d7d;
+}
+
+.input-field input:focus {
+  border-color: #4b2359;
+}
+
+/* Casilla Términos y Condiciones */
+.terms-group {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.terms-label {
+  font-size: 13.5px;
+  color: #111111;
+  cursor: pointer;
+}
+
+.terms-link {
+  color: #111111;
+  text-decoration: underline;
+}
+
+.terms-checkbox {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid #555555;
+  cursor: pointer;
+  accent-color: #4b2359;
+}
+
+/* Botón Verde */
+.btn-submit {
+  width: 100%;
+  background-color: #12793b;
+  color: #ffffff;
+  border: none;
+  padding: 13px 20px;
+  font-size: 19px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.btn-submit:hover {
+  background-color: #0e6330;
+}
+
+/* Enlaces Inferiores para la vista de Login */
+.form-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.form-link {
+  color: #111111;
+  text-decoration: underline;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.form-link:hover {
+  color: #4b2359;
+}
+
+/* Adaptabilidad Móvil */
+@media (max-width: 900px) {
+  .top-nav-bar {
+    padding-left: 20px;
+    padding-right: 20px;
+    height: auto;
+    padding-top: 130px;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .logo-container {
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 120px;
+  }
+}

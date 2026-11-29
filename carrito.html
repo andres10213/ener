@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrito de compras - Ener</title>
+  <link rel="stylesheet" href="carrito.css">
+  <script src="main.js"></script>
+</head>
+<body>
+
+  <div class="layout-container">
+    
+    <!-- Columna Izquierda: Barra Lateral -->
+    <aside class="sidebar">
+      <div class="logo-container">
+        <!-- Reemplaza con la ruta real de tu logo -->
+        <img src="elementos/logo.png" alt="Logotipo Ener" class="brand-logo">
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="pagina_inicio.html" class="nav-item">
+          <svg class="nav-icon" viewBox="0 0 24 24">
+            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" fill="currentColor"/>
+          </svg>
+          Pagina de inicio
+        </a>
+        <a href="#" class="nav-item">
+          <svg class="nav-icon" viewBox="0 0 24 24">
+            <path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z" fill="currentColor"/>
+          </svg>
+          Historial de pedidos
+        </a>
+        <a href="#" class="nav-item">
+          <svg class="nav-icon" viewBox="0 0 24 24">
+            <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 12h-2v-2h2v2zm0-4h-2V6h2v4z" fill="currentColor"/>
+          </svg>
+          Soporte
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Columna Central: Lista de Productos -->
+    <main class="cart-section">
+      <h1 class="cart-title">Carrito de compras:</h1>
+
+      <div class="cart-items-list">
+        
+        <!-- Producto 1 -->
+        <article class="cart-item">
+          <button class="remove-btn" aria-label="Eliminar producto">×</button>
+          <div class="item-image">
+            <img src="elementos/buzo 1.png" alt="Buso con estampado frontal y brazo">
+          </div>
+          <div class="item-details">
+            <h3 class="item-name">Buso con estampado<br>frontal y brazo</h3>
+            <span class="item-price">$60.000</span>
+          </div>
+        </article>
+
+        <!-- Producto 2 -->
+        <article class="cart-item">
+          <button class="remove-btn" aria-label="Eliminar producto">×</button>
+          <div class="item-image">
+            <img src="elementos/CAMISE3.png" alt="Camisa con estampado Burzum">
+          </div>
+          <div class="item-details">
+            <h3 class="item-name">Camisa con estampado<br>Burzum</h3>
+            <span class="item-price">$35.000</span>
+          </div>
+        </article>
+
+      </div>
+    </main>
+
+    <!-- Columna Derecha: Pago y Resumen -->
+    <section class="checkout-section">
+      
+      <!-- Simulación de la tarjeta de Snipcart -->
+      <div class="order-summary-card">
+        <div class="summary-header">
+          <h2>Order summary</h2>
+          <a href="#" class="edit-link">Edit</a>
+        </div>
+        
+        <div class="summary-item">
+          <span class="item-desc">Magazine subscription</span>
+          <span class="item-qty">x1</span>
+          <span class="item-cost">$20.00</span>
+        </div>
+
+        <hr class="summary-divider">
+
+        <div class="summary-totals">
+          <div class="total-row">
+            <span>Subtotal</span>
+            <span>$20.00</span>
+          </div>
+          <div class="total-row">
+            <span>Shipping</span>
+            <span>$20.00</span>
+          </div>
+          <div class="total-row">
+            <span>Taxes</span>
+            <span>$10.00</span>
+          </div>
+          <div class="total-row final-total">
+            <span>Total</span>
+            <span>$50.00</span>
+          </div>
+        </div>
+
+        <div class="secure-badge">
+          <svg class="lock-icon" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm9 14H6V10h12v10zm-6-3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z" fill="#555"/></svg>
+          Secured by Snipcart
+        </div>
+
+        <div class="payment-methods">
+          <!-- Visually approximating the Visa/MC logos -->
+          <span class="cc-visa">VISA</span>
+          <div class="cc-mc">
+            <div class="mc-red"></div>
+            <div class="mc-yellow"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botones de Acción -->
+      <div class="checkout-actions">
+        <button class="btn-proceed">Proseguir con el pago</button>
+        <button class="btn-cancel">Cancelar el pago</button>
+      </div>
+
+    </section>
+
+    <!-- Franja derecha para el fondo de bandas -->
+    <div class="edge-background">
+      <!-- Puedes agregar la imagen como fondo en el CSS -->
+    </div>
+
+  </div>
+
+</body>
+</html>
