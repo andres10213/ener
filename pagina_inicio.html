@@ -66,42 +66,43 @@
       <img src="elementos/portada.png" alt="Banner promocional de Ener en la cabecera de la tienda" class="banner-img">
     </div>
 
-    <div class="top-right">
+<div class="top-right">
       <button class="icon-btn" aria-label="Inicio">
         <svg class="icon" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" fill="currentColor"/></svg>
       </button>
       <a href="login.html" class="btn-login">Iniciar sesion</a>
+      <a href="registro.html" class="btn-register">Registrate</a>
     </div>
   </header>
 
   <!-- Menú de Navegación por Categorías -->
   <nav class="category-nav">
     <a href="#" class="nav-btn">Inicio</a>
-    <a href="#" class="nav-btn">Hombre</a>
-    <a href="#" class="nav-btn">Mujer</a>
-    <a href="#" class="nav-btn">Decoracion</a>
-    <a href="#" class="nav-btn">Contactanos!</a>
+    <a href="hombre.html" class="nav-btn">Hombre</a>
+    <a href="mujer.html" class="nav-btn">Mujer</a>
+    <a href="decoracion.html" class="nav-btn">Decoracion</a>
+    <a href="contactanos.html" class="nav-btn">Contactanos!</a>
   </nav>
 
   <!-- Control de Vista y Barra de Búsqueda -->
   <section class="search-section">
     <div class="view-controls">
-      <button class="view-btn active" aria-label="Vista en cuadrícula">
-        <svg class="icon-grid" viewBox="0 0 24 24">
-          <rect x="3" y="3" width="7.5" height="7.5" fill="#111"/>
-          <rect x="13.5" y="3" width="7.5" height="7.5" fill="#111"/>
-          <rect x="3" y="13.5" width="7.5" height="7.5" fill="#111"/>
-          <rect x="13.5" y="13.5" width="7.5" height="7.5" fill="#111"/>
-        </svg>
-      </button>
-      <button class="view-btn" aria-label="Vista en lista">
-        <svg class="icon-grid" viewBox="0 0 24 24">
-          <rect x="3" y="4" width="18" height="3" fill="#111"/>
-          <rect x="3" y="10.5" width="18" height="3" fill="#111"/>
-          <rect x="3" y="17" width="18" height="3" fill="#111"/>
-        </svg>
-      </button>
-    </div>
+  <button class="view-btn active" id="btnGridView" aria-label="Vista en cuadrícula">
+    <svg class="icon-grid" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="7.5" height="7.5" fill="#111"/>
+      <rect x="13.5" y="3" width="7.5" height="7.5" fill="#111"/>
+      <rect x="3" y="13.5" width="7.5" height="7.5" fill="#111"/>
+      <rect x="13.5" y="13.5" width="7.5" height="7.5" fill="#111"/>
+    </svg>
+  </button>
+  <button class="view-btn" id="btnListView" aria-label="Vista en lista">
+    <svg class="icon-grid" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="3" fill="#111"/>
+      <rect x="3" y="10.5" width="18" height="3" fill="#111"/>
+      <rect x="3" y="17" width="18" height="3" fill="#111"/>
+    </svg>
+  </button>
+</div>
 
     <div class="search-bar">
       <input type="text" placeholder="Busca cualquier producto que desees!" aria-label="Buscar productos">
@@ -112,16 +113,16 @@
   </section>
 
   <!-- Grilla de Productos Destacados -->
-  <main class="product-grid">
+  <main class="product-grid" id="productGrid">
 
     <!-- Producto 1 -->
     <article class="product-card">
-      <a href="producto.html" class="product-image-container">
+      <a href="producto1.html" class="product-image-container">
         <img src="elementos/buzo 1.png" alt="Buso con estampado frontal y brazo">
       </a>
       <div class="product-info">
         <h3 class="product-title">
-          <a href="producto.html" style="color: inherit; text-decoration: none;">Buso con estampado frontal y brazo</a>
+          <a href="producto1.html" style="color: inherit; text-decoration: none;">Buso con estampado frontal y brazo</a>
         </h3>
         <button class="btn-add-cart">
           <span class="btn-text">Agregar al<br>carrito</span>
@@ -132,12 +133,12 @@
 
     <!-- Producto 2 -->
     <article class="product-card">
-      <a href="producto.html" class="product-image-container">
+      <a href="producto2.html" class="product-image-container">
         <img src="elementos/CAMISE2.png" alt="Camisa con estampado Uzumaki">
       </a>
       <div class="product-info">
         <h3 class="product-title">
-          <a href="producto.html" style="color: inherit; text-decoration: none;">Camisa con estampado Uzumaki</a>
+          <a href="producto2.html" style="color: inherit; text-decoration: none;">Camisa con estampado Uzumaki</a>
         </h3>
         <button class="btn-add-cart">
           <span class="btn-text">Agregar al<br>carrito</span>
@@ -148,12 +149,12 @@
 
     <!-- Producto 3 -->
     <article class="product-card">
-      <a href="producto.html" class="product-image-container">
+      <a href="producto3.html" class="product-image-container">
         <img src="elementos/CAMISE3.png" alt="Camisa con estampado Burzum">
       </a>
       <div class="product-info">
         <h3 class="product-title">
-          <a href="producto.html" style="color: inherit; text-decoration: none;">Camisa con estampado Burzum</a>
+          <a href="producto3.html" style="color: inherit; text-decoration: none;">Camisa con estampado Burzum</a>
         </h3>
         <button class="btn-add-cart">
           <span class="btn-text">Agregar al<br>carrito</span>
@@ -164,12 +165,12 @@
 
     <!-- Producto 4 -->
     <article class="product-card">
-      <a href="producto.html" class="product-image-container">
+      <a href="producto4.html" class="product-image-container">
         <img src="elementos/CAMISE4.png" alt="Camiseta Xavlegbmao">
       </a>
       <div class="product-info">
         <h3 class="product-title">
-          <a href="producto.html" style="color: inherit; text-decoration: none;">Camisa con estampado Xavlegbmao...</a>
+          <a href="producto4.html" style="color: inherit; text-decoration: none;">Camisa con estampado Xavlegbmao...</a>
         </h3>
         <button class="btn-add-cart">
           <span class="btn-text">Agregar al<br>carrito</span>
@@ -180,12 +181,12 @@
 
     <!-- Producto 5 -->
     <article class="product-card">
-      <a href="producto.html" class="product-image-container">
+      <a href="producto5.html" class="product-image-container">
         <img src="elementos/CAMISE1.png" alt="Camisa con estampado Evangelion">
       </a>
       <div class="product-info">
         <h3 class="product-title">
-          <a href="producto.html" style="color: inherit; text-decoration: none;">Camisa con estampado Evangelion</a>
+          <a href="producto5.html" style="color: inherit; text-decoration: none;">Camisa con estampado Evangelion</a>
         </h3>
         <button class="btn-add-cart">
           <span class="btn-text">Agregar al<br>carrito</span>
@@ -196,12 +197,12 @@
 
     <!-- Producto 6 -->
     <article class="product-card">
-      <a href="producto.html" class="product-image-container">
+      <a href="producto6.html" class="product-image-container">
         <img src="elementos/1f46e7e1deadb5901051998ee271fefe.jpg" alt="Camisa My chemical romance">
       </a>
       <div class="product-info">
         <h3 class="product-title">
-          <a href="producto.html" style="color: inherit; text-decoration: none;">My chemical romance camisa</a>
+          <a href="producto6.html" style="color: inherit; text-decoration: none;">My chemical romance camisa</a>
         </h3>
         <button class="btn-add-cart">
           <span class="btn-text">Agregar al<br>carrito</span>
@@ -212,12 +213,12 @@
 
     <!-- Producto 7 -->
     <article class="product-card">
-      <a href="producto.html" class="product-image-container">
+      <a href="producto7.html" class="product-image-container">
         <img src="elementos/c9675f8ee86da54fbacd109899ab13d6.jpg" alt="Llaveros madera gatos">
       </a>
       <div class="product-info">
         <h3 class="product-title">
-          <a href="producto.html" style="color: inherit; text-decoration: none;">Llaveros madera gatos</a>
+          <a href="producto7.html" style="color: inherit; text-decoration: none;">Llaveros madera gatos</a>
         </h3>
         <button class="btn-add-cart">
           <span class="btn-text">Agregar al<br>carrito</span>
@@ -228,12 +229,12 @@
 
     <!-- Producto 8 -->
     <article class="product-card">
-      <a href="producto.html" class="product-image-container">
+      <a href="producto8.html" class="product-image-container">
         <img src="elementos/031e9403d23ef42137a845b6e3df1b17.jpg" alt="Caja de madera">
       </a>
       <div class="product-info">
         <h3 class="product-title">
-          <a href="producto.html" style="color: inherit; text-decoration: none;">Caja de madera</a>
+          <a href="producto8.html" style="color: inherit; text-decoration: none;">Caja de madera</a>
         </h3>
         <button class="btn-add-cart">
           <span class="btn-text">Agregar al<br>carrito</span>
@@ -244,12 +245,12 @@
 
     <!-- Producto 9 -->
     <article class="product-card">
-      <a href="producto.html" class="product-image-container">
+      <a href="producto9.html" class="product-image-container">
         <img src="elementos/1602cdb34232ee15f44cac7c26173d30.jpg" alt="Game maquinita madera">
       </a>
       <div class="product-info">
         <h3 class="product-title">
-          <a href="producto.html" style="color: inherit; text-decoration: none;">Game maquinita madera</a>
+          <a href="producto9.html" style="color: inherit; text-decoration: none;">Game maquinita madera</a>
         </h3>
         <button class="btn-add-cart">
           <span class="btn-text">Agregar al<br>carrito</span>
@@ -260,12 +261,12 @@
 
     <!-- Producto 10 -->
     <article class="product-card">
-      <a href="producto.html" class="product-image-container">
+      <a href="producto10.html" class="product-image-container">
         <img src="elementos/28f67a4fe3dbc5fd1d193cb7105fcb0e.jpg" alt="Hollow Knight 3d figure">
       </a>
       <div class="product-info">
         <h3 class="product-title">
-          <a href="producto.html" style="color: inherit; text-decoration: none;">Hollow Knight 3d figure</a>
+          <a href="producto10.html" style="color: inherit; text-decoration: none;">Hollow Knight 3d figure</a>
         </h3>
         <button class="btn-add-cart">
           <span class="btn-text">Agregar al<br>carrito</span>

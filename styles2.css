@@ -1,10 +1,14 @@
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
   font-family: Arial, Helvetica, sans-serif;
 }
-
+.sub-banner h1 {
+  caret-color: transparent;
+  user-select: none;
+}
 html, body {
   width: 100%;
   margin: 0;

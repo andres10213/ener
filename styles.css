@@ -150,9 +150,8 @@ body {
   height: 30px;
 }
 
-.btn-login {
-  background-color: #000000;
-  color: #ffffff;
+.btn-login,
+.btn-register {
   padding: 6px 16px;
   border-radius: 999px;
   text-decoration: none;
@@ -160,6 +159,23 @@ body {
   font-size: 13px;
   letter-spacing: -0.2px;
   white-space: nowrap;
+  transition: filter 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-login {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.btn-register {
+  background: linear-gradient(180deg, #443c7b 0%, #302a5e 100%);
+  color: #ffffff;
+  border: 1.5px solid #000000;
+}
+
+.btn-login:hover,
+.btn-register:hover {
+  filter: brightness(1.15);
 }
 
 /* Banner de Cabecera */
@@ -226,9 +242,19 @@ body {
   background: none;
   border: none;
   cursor: pointer;
-  padding: 0;
+  padding: 2px;
   display: flex;
   align-items: center;
+  opacity: 0.4;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.view-btn:hover {
+  opacity: 0.75;
+}
+
+.view-btn.active {
+  opacity: 1;
 }
 
 .icon-grid {
@@ -315,6 +341,7 @@ body {
   gap: 8px;
   border-top: 1.5px solid #000000;
   min-height: 48px;
+  flex: 1;
 }
 
 .product-title {
@@ -355,6 +382,57 @@ body {
   fill: #ffffff;
 }
 
+/* ============================
+   MODO VISTA EN LISTA
+   ============================ */
+.product-grid.list-view {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.product-grid.list-view .product-card {
+  flex-direction: row;
+  align-items: stretch;
+  width: 100%;
+}
+
+.product-grid.list-view .product-image-container {
+  width: 140px;
+  height: 140px;
+  flex-shrink: 0;
+  padding: 10px;
+  border-right: 2px solid #000000;
+}
+
+.product-grid.list-view .product-info {
+  flex: 1;
+  border-top: none;
+  padding: 16px 24px;
+  gap: 20px;
+}
+
+.product-grid.list-view .product-title {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.product-grid.list-view .btn-add-cart {
+  padding: 8px 14px;
+  gap: 8px;
+}
+
+.product-grid.list-view .btn-add-cart .btn-text {
+  font-size: 12px;
+}
+
+.product-grid.list-view .cart-ic {
+  width: 18px;
+  height: 18px;
+}
+
 /* Responsividad */
 @media (max-width: 1200px) {
   .category-nav {
@@ -385,5 +463,19 @@ body {
   }
   .product-grid {
     grid-template-columns: repeat(1, 1fr);
+  }
+  .product-grid.list-view .product-image-container {
+    width: 100px;
+    height: 100px;
+  }
+  .product-grid.list-view .product-info {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  .product-grid.list-view .product-title {
+    font-size: 13px;
   }
 }

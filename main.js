@@ -1,8 +1,10 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-   
+
+    // ============================
     const btnOpenFilter = document.getElementById('btnOpenFilter');
     const btnCloseFilter = document.getElementById('btnCloseFilter');
+    const filterTitleClose = document.querySelector('.filter-header h2');
     const filterSidebar = document.getElementById('filterSidebar');
     const filterOverlay = document.getElementById('filterOverlay');
 
@@ -14,9 +16,36 @@ document.addEventListener("DOMContentLoaded", () => {
         btnOpenFilter.addEventListener('click', toggleFilter);
         btnCloseFilter.addEventListener('click', toggleFilter);
         filterOverlay.addEventListener('click', toggleFilter);
+
+        if (filterTitleClose) {
+            filterTitleClose.addEventListener('click', toggleFilter);
+        }
     }
 
-   
+    // ============================
+    // CAMBIO DE VISTA: CUADRÍCULA / LISTA
+    // ============================
+    const btnGridView = document.getElementById('btnGridView') || document.querySelector('button[aria-label="Vista en cuadrícula"]');
+    const btnListView = document.getElementById('btnListView') || document.querySelector('button[aria-label="Vista en lista"]');
+    const productGrid = document.getElementById('productGrid') || document.querySelector('.product-grid');
+
+    if (btnGridView && btnListView && productGrid) {
+        btnListView.addEventListener('click', () => {
+            productGrid.classList.add('list-view');
+            btnListView.classList.add('active');
+            btnGridView.classList.remove('active');
+        });
+
+        btnGridView.addEventListener('click', () => {
+            productGrid.classList.remove('list-view');
+            btnGridView.classList.add('active');
+            btnListView.classList.remove('active');
+        });
+    }
+
+    // ============================
+    // SELECTOR DE CANTIDAD
+    // ============================
     const qtyInput = document.querySelector('.qty-input');
     const btnUp = document.querySelector('.arrow.up');
     const btnDown = document.querySelector('.arrow.down');
@@ -37,7 +66,9 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    
+    // ============================
+    // SELECCIÓN DE TALLAS
+    // ============================
     const sizeOptions = document.querySelectorAll('.size-option');
     if (sizeOptions.length > 0) {
         sizeOptions.forEach(option => {
@@ -54,7 +85,9 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    
+    // ============================
+    // ELIMINAR PRODUCTOS DEL CARRITO
+    // ============================
     const removeBtns = document.querySelectorAll('.remove-btn');
     if (removeBtns.length > 0) {
         removeBtns.forEach(btn => {
@@ -72,7 +105,9 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
- 
+    // ============================
+    // AGREGAR AL CARRITO
+    // ============================
     const addCartBtns = document.querySelectorAll('.btn-add-cart, .btn-add-cart-large');
     if (addCartBtns.length > 0) {
         addCartBtns.forEach(btn => {
@@ -83,7 +118,9 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    
+    // ============================
+    // NAVEGACIÓN DE BOTONES
+    // ============================
     // Redirigir al carrito
     const cartNavBtns = document.querySelectorAll('button[aria-label="Carrito de compras"]');
     cartNavBtns.forEach(btn => {
