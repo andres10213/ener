@@ -239,6 +239,7 @@ body {
   color: #4b2359;
 }
 
+
 /* Adaptabilidad Móvil */
 @media (max-width: 900px) {
   .top-nav-bar {
@@ -261,4 +262,67 @@ body {
     width: 120px;
     height: 120px;
   }
+}
+#btnDarkMode {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid #5b5493;
+  background-color: #1d1d1d;
+  color: #ffffff;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 999;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+#btnDarkMode:hover {
+  transform: scale(1.08);
+}
+
+html:has(body.dark-mode),
+body.dark-mode {
+  background-color: #121212 !important;
+  color: #f1f1f1 !important;
+  min-height: 100vh;
+}
+
+body.dark-mode #btnDarkMode {
+  background-color: #ffffff;
+  color: #111111;
+}
+
+body.dark-mode .form-link,
+body.dark-mode .form-links a {
+  color: #c8bfff !important;
+}
+
+body.dark-mode .form-link:hover,
+body.dark-mode .form-links a:hover {
+  color: #ffffff !important;
+  text-decoration: underline;
+}
+
+body.dark-mode .terms-field,
+body.dark-mode .terms-field label {
+  color: #f1f1f1 !important;
+}
+
+body.dark-mode .input-field input,
+body.dark-mode .input-field textarea {
+  background-color: #1e1e1e;
+  color: #ffffff;
+  border-color: #555555;
+}
+
+body.dark-mode .input-field input::placeholder,
+body.dark-mode .input-field textarea::placeholder {
+  color: #aaaaaa;
 }
