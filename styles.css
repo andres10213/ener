@@ -454,13 +454,33 @@ body {
     flex-direction: column;
     align-items: center;
   }
+
   .main-banner {
-    width: 100%;
-    height: 120px;
+    width: 40%;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
+
+  .banner-img {
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
   .category-nav {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  /* Centra el botón "Contactanos!" con el mismo ancho que los demás */
+  .category-nav .nav-btn:last-child {
+    grid-column: 1 / -1;
+    width: calc(50% - 7px);
+    justify-self: center;
+  }
+
   .product-grid {
     grid-template-columns: repeat(1, 1fr);
   }
@@ -478,4 +498,90 @@ body {
   .product-grid.list-view .product-title {
     font-size: 13px;
   }
+}
+/* ============================
+   BOTÓN FLOTANTE Y DARK MODE
+   ============================ */
+#btnDarkMode {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid #5b5493;
+  background-color: #1d1d1d;
+  color: #ffffff;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 999;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+#btnDarkMode:hover {
+  transform: scale(1.08);
+}
+
+body.dark-mode {
+  background-color: #121212;
+  color: #f1f1f1;
+}
+
+body.dark-mode #btnDarkMode {
+  background-color: #ffffff;
+  color: #111111;
+}
+
+body.dark-mode .icon-btn {
+  color: #ffffff;
+}
+
+body.dark-mode .btn-login {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+body.dark-mode .icon-grid rect {
+  fill: #ffffff;
+}
+
+body.dark-mode .search-bar {
+  background-color: #1e1e1e;
+  border-color: #555555;
+}
+
+body.dark-mode .search-bar input {
+  background-color: transparent;
+  color: #ffffff;
+}
+
+body.dark-mode .search-bar input::placeholder {
+  color: #aaaaaa;
+}
+
+body.dark-mode .search-btn {
+  color: #ffffff;
+}
+
+body.dark-mode .product-card {
+  border-color: #444444;
+  background-color: #1e1e1e;
+}
+
+body.dark-mode .product-info {
+  background-color: #0f0f0f;
+  border-top-color: #444444;
+}
+
+body.dark-mode .filter-header {
+  background-color: #1d1d1d;
+  color: #ffffff;
+}
+
+body.dark-mode .filter-header .icon-btn {
+  color: #ffffff;
 }

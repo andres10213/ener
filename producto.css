@@ -334,5 +334,87 @@ html, body {
     transform: translateX(-50%);
     width: 105px;
     height: 105px;
-  }
+  }}
+/* ============================
+   BOTÓN FLOTANTE Y DARK MODE - PRODUCTOS
+   ============================ */
+#btnDarkMode {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid #5b5493;
+  background-color: #1d1d1d;
+  color: #ffffff;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 999;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+#btnDarkMode:hover {
+  transform: scale(1.08);
+}
+
+html:has(body.dark-mode),
+body.dark-mode {
+  background-color: #121212 !important;
+  color: #f1f1f1 !important;
+  min-height: 100vh;
+}
+
+body.dark-mode #btnDarkMode {
+  background-color: #ffffff;
+  color: #111111;
+}
+
+body.dark-mode .image-box {
+  border-color: #5b5493;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.7);
+}
+
+body.dark-mode .product-title,
+body.dark-mode .size-label,
+body.dark-mode .desc-title,
+body.dark-mode .arrow {
+  color: #ffffff !important;
+}
+
+body.dark-mode .old-price,
+body.dark-mode .desc-text {
+  color: #cccccc !important;
+}
+
+body.dark-mode .new-price {
+  color: #ff5c5c !important;
+}
+
+body.dark-mode .minus-icon {
+  background-color: #ffffff;
+}
+
+body.dark-mode .size-selector {
+  background-color: #242424;
+  border-color: #555555;
+}
+
+body.dark-mode .size-option {
+  color: #dddddd;
+  border-right-color: #555555;
+}
+
+body.dark-mode .size-option:hover {
+  background-color: #3a3a3a;
+}
+
+body.dark-mode .qty-input {
+  background-color: #1e1e1e;
+  color: #ffffff;
+  border-color: #555555;
 }
