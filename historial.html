@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Historial de pedidos - Ener</title>
+  <link rel="stylesheet" href="carrito.css">
+  <script src="main.js"></script>
+  <style>
+    /* ============================
+       LAYOUT ESPECÍFICO HISTORIAL
+       ============================ */
+    .history-layout {
+      display: grid;
+      grid-template-columns: 230px 1fr 100px;
+      min-height: 100vh;
+    }
+
+    .nav-item.active {
+      background-color: #4b2359;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .history-main {
+      background-color: #f7f7f9;
+      padding: 32px 36px;
+    }
+
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid #4b2359;
+    }
+
+    .history-header h1 {
+      font-size: 26px;
+      font-weight: 700;
+      color: #18181f;
+      margin-bottom: 4px;
+    }
+
+    .history-header p {
+      font-size: 14px;
+      color: #555566;
+    }
+
+    /* Buscador y Filtros */
+    .history-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid #d5d5e0;
+      background-color: #ffffff;
+      color: #333344;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: #4b2359;
+      color: #4b2359;
+    }
+
+    .tab-btn.active {
+      background-color: #4b2359;
+      border-color: #4b2359;
+      color: #ffffff;
+    }
+
+    .order-search {
+      display: flex;
+      align-items: center;
+      background-color: #ffffff;
+      border: 1.5px solid #d5d5e0;
+      border-radius: 8px;
+      padding: 6px 12px;
+      width: 280px;
+      max-width: 100%;
+    }
+
+    .order-search input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 13px;
+      color: #222222;
+      background: transparent;
+    }
+
+    /* Tarjetas de Pedido */
+    .orders-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .order-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e2ea;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .order-card:hover {
+      border-color: #b794d4;
+      box-shadow: 0 4px 16px rgba(75, 35, 89, 0.08);
+    }
+
+    .order-card-header {
+      background-color: #f4f3f8;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 1px solid #e5e5ec;
+    }
+
+    .order-meta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .meta-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #666677;
+      font-weight: 600;
+    }
+
+    .meta-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: #18181f;
+    }
+
+    .meta-value.guide {
+      font-family: 'Courier New', monospace;
+      color: #4b2359;
+    }
+
+    /* Badges de Estado */
+    .status-badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-preparacion {
+      background-color: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+
+    .status-enviado {
+      background-color: #e0e7ff;
+      color: #3730a3;
+      border: 1px solid #a5b4fc;
+    }
+
+    .status-entregado {
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    /* Cuerpo del Pedido */
+    .order-card-body {
+      padding: 20px;
+    }
+
+    /* Barra de Rastreo */
+    .tracking-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px dashed #e2e2ea;
+    }
+
+    .track-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      font-size: 12px;
+      color: #888899;
+    }
+
+    .step-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: #e5e5ec;
+      color: #777788;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .track-step.completed .step-dot {
+      background-color: #2da04c;
+      color: #ffffff;
+    }
+
+    .track-step.completed {
+      color: #1f1f29;
+      font-weight: 600;
+    }
+
+    .track-step.current .step-dot {
+      background-color: #4b2359;
+      color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.25);
+    }
+
+    .track-step.current {
+      color: #4b2359;
+      font-weight: 700;
+    }
+
+    /* Productos dentro del pedido */
+    .order-products {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .order-product-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .order-product-row img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      background-color: #fafafa;
+      border: 1px solid #e5e5ec;
+      border-radius: 8px;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+
+    .order-product-info {
+      flex: 1;
+    }
+
+    .order-product-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1f1f29;
+      margin-bottom: 3px;
+    }
+
+    .order-product-meta {
+      font-size: 12px;
+      color: #666677;
+    }
+
+    .order-product-price {
+      font-size: 15px;
+      font-weight: 700;
+      color: #4b2359;
+      white-space: nowrap;
+    }
+
+    .order-card-footer {
+      padding: 12px 20px;
+      background-color: #fafafa;
+      border-top: 1px solid #eeeeee;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: #555566;
+    }
+
+    .order-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-outline-sm {
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 1.5px solid #4b2359;
+      background: transparent;
+      color: #4b2359;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline-sm:hover {
+      background-color: #4b2359;
+      color: #ffffff;
+    }
+
+    .empty-orders {
+      text-align: center;
+      padding: 40px 20px;
+      background-color: #ffffff;
+      border: 1px dashed #cccccc;
+      border-radius: 12px;
+      color: #666677;
+      display: none;
+    }
+
+    /* ============================
+       MODO OSCURO
+       ============================ */
+    body.dark-mode .history-main {
+      background-color: #121218;
+    }
+
+    body.dark-mode .history-header h1,
+    body.dark-mode .meta-value,
+    body.dark-mode .order-product-name,
+    body.dark-mode .track-step.completed {
+      color: #f5f5fa;
+    }
+
+    body.dark-mode .history-header p,
+    body.dark-mode .meta-label,
+    body.dark-mode .order-product-meta,
+    body.dark-mode .order-card-footer {
+      color: #b4b4c6;
+    }
+
+    body.dark-mode .tab-btn,
+    body.dark-mode .order-search,
+    body.dark-mode .order-card,
+    body.dark-mode .empty-orders {
+      background-color: #1c1c26;
+      border-color: #323244;
+      color: #e4e4ec;
+    }
+
+    body.dark-mode .order-search input {
+      color: #f5f5fa;
+    }
+
+    body.dark-mode .tab-btn.active {
+      background-color: #7e22ce;
+      border-color: #a855f7;
+      color: #ffffff;
+    }
+
+    body.dark-mode .order-card-header,
+    body.dark-mode .order-card-footer {
+      background-color: #16161f;
+      border-color: #2d2d3d;
+    }
+
+    body.dark-mode .meta-value.guide,
+    body.dark-mode .order-product-price,
+    body.dark-mode .track-step.current {
+      color: #c084fc;
+    }
+
+    body.dark-mode .btn-outline-sm {
+      border-color: #a855f7;
+      color: #c084fc;
+    }
+
+    body.dark-mode .btn-outline-sm:hover {
+      background-color: #7e22ce;
+      color: #ffffff;
+    }
+
+    body.dark-mode .step-dot {
+      background-color: #2d2d3d;
+      color: #a0a0b5;
+    }
+
+    body.dark-mode .track-step.completed .step-dot {
+      background-color: #2da04c;
+      color: #ffffff;
+    }
+
+    body.dark-mode .track-step.current .step-dot {
+      background-color: #a855f7;
+      color: #ffffff;
+    }
+
+    /* ============================
+       RESPONSIVO
+       ============================ */
+    @media (max-width: 1080px) {
+      .history-layout {
+        grid-template-columns: 200px 1fr;
+      }
+      .edge-background {
+        display: none;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .history-layout {
+        grid-template-columns: 1fr;
+      }
+      .history-main {
+        padding: 20px 16px;
+      }
+      .tracking-steps {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="history-layout">
+
+    <!-- Columna Izquierda: Barra Lateral -->
+    <aside class="sidebar">
+      <div class="logo-container">
+        <img src="elementos/logo.png" alt="Logotipo Ener" class="brand-logo">
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="pagina_inicio.html" class="nav-item">
+          <svg class="nav-icon" viewBox="0 0 24 24">
+            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" fill="currentColor"/>
+          </svg>
+          Página de inicio
+        </a>
+        <a href="carrito.html" class="nav-item">
+          <svg class="nav-icon" viewBox="0 0 24 24">
+            <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0020 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z" fill="currentColor"/>
+          </svg>
+          Carrito de compras
+        </a>
+        <a href="historial_pedidos.html" class="nav-item active">
+          <svg class="nav-icon" viewBox="0 0 24 24">
+            <path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z" fill="currentColor"/>
+          </svg>
+          Historial de pedidos
+        </a>
+        <a href="contactanos.html" class="nav-item">
+          <svg class="nav-icon" viewBox="0 0 24 24">
+            <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 12h-2v-2h2v2zm0-4h-2V6h2v4z" fill="currentColor"/>
+          </svg>
+          Soporte y PQR
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Contenido Central: Historial y Rastreo -->
+    <main class="history-main">
+      <header class="history-header">
+        <div>
+          <h1>Historial y Rastreo de Pedidos</h1>
+          <p>Consulta el estado actual de tus compras y realiza seguimiento con tu número de guía.</p>
+        </div>
+      </header>
+
+      <!-- Controles de Filtrado -->
+      <div class="history-controls">
+        <div class="filter-tabs" role="tablist">
+          <button class="tab-btn active" data-filter="todos">Todos (3)</button>
+          <button class="tab-btn" data-filter="preparacion">En preparación</button>
+          <button class="tab-btn" data-filter="enviado">Enviado</button>
+          <button class="tab-btn" data-filter="entregado">Entregado</button>
+        </div>
+
+        <div class="order-search">
+          <input type="text" id="searchOrderInput" placeholder="Buscar por # pedido o número de guía...">
+        </div>
+      </div>
+
+      <!-- Lista de Pedidos -->
+      <section class="orders-list" id="ordersList">
+
+        <!-- Pedido 1: Enviado -->
+        <article class="order-card" data-status="enviado" data-search="ENR-2026-0142 SERV-98451203 Buso Burzum">
+          <div class="order-card-header">
+            <div class="order-meta-group">
+              <div class="meta-item">
+                <span class="meta-label">Pedido</span>
+                <span class="meta-value">#ENR-2026-0142</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Fecha</span>
+                <span class="meta-value">16 dic 2026</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Número de guía</span>
+                <span class="meta-value guide">SERV-98451203</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Total (COP)</span>
+                <span class="meta-value">$107.000</span>
+              </div>
+            </div>
+            <span class="status-badge status-enviado">● Enviado</span>
+          </div>
+
+          <div class="order-card-body">
+            <div class="tracking-steps">
+              <div class="track-step completed">
+                <span class="step-dot">✓</span>
+                <span>Confirmado</span>
+              </div>
+              <div class="track-step completed">
+                <span class="step-dot">✓</span>
+                <span>En preparación</span>
+              </div>
+              <div class="track-step current">
+                <span class="step-dot">3</span>
+                <span>Enviado</span>
+              </div>
+              <div class="track-step">
+                <span class="step-dot">4</span>
+                <span>Entregado</span>
+              </div>
+            </div>
+
+            <div class="order-products">
+              <div class="order-product-row">
+                <img src="elementos/buzo 1.png" alt="Buso con estampado frontal y brazo">
+                <div class="order-product-info">
+                  <div class="order-product-name">Buso con estampado frontal y brazo</div>
+                  <div class="order-product-meta">Talla: L · Cantidad: 1</div>
+                </div>
+                <span class="order-product-price">$60.000</span>
+              </div>
+              <div class="order-product-row">
+                <img src="elementos/CAMISE3.png" alt="Camisa con estampado Burzum">
+                <div class="order-product-info">
+                  <div class="order-product-name">Camisa con estampado Burzum</div>
+                  <div class="order-product-meta">Talla: M · Cantidad: 1</div>
+                </div>
+                <span class="order-product-price">$35.000</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="order-card-footer">
+            <span>Transportadora: <strong>Servientrega</strong> · Envío: $12.000 COP</span>
+            <div class="order-actions">
+              <a href="contactanos.html" class="btn-outline-sm">Reportar novedad (PQR)</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Pedido 2: En preparación -->
+        <article class="order-card" data-status="preparacion" data-search="ENR-2026-0158 COOR-44120987 Evangelion">
+          <div class="order-card-header">
+            <div class="order-meta-group">
+              <div class="meta-item">
+                <span class="meta-label">Pedido</span>
+                <span class="meta-value">#ENR-2026-0158</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Fecha</span>
+                <span class="meta-value">18 dic 2026</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Número de guía</span>
+                <span class="meta-value guide">COOR-44120987</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Total (COP)</span>
+                <span class="meta-value">$47.000</span>
+              </div>
+            </div>
+            <span class="status-badge status-preparacion">● En preparación</span>
+          </div>
+
+          <div class="order-card-body">
+            <div class="tracking-steps">
+              <div class="track-step completed">
+                <span class="step-dot">✓</span>
+                <span>Confirmado</span>
+              </div>
+              <div class="track-step current">
+                <span class="step-dot">2</span>
+                <span>En preparación</span>
+              </div>
+              <div class="track-step">
+                <span class="step-dot">3</span>
+                <span>Enviado</span>
+              </div>
+              <div class="track-step">
+                <span class="step-dot">4</span>
+                <span>Entregado</span>
+              </div>
+            </div>
+
+            <div class="order-products">
+              <div class="order-product-row">
+                <img src="elementos/camiseta5.png" alt="Camisa con estampado Evangelion">
+                <div class="order-product-info">
+                  <div class="order-product-name">Camisa con estampado Evangelion</div>
+                  <div class="order-product-meta">Talla: XL · Cantidad: 1</div>
+                </div>
+                <span class="order-product-price">$35.000</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="order-card-footer">
+            <span>Transportadora: <strong>Coordinadora</strong> · Envío: $12.000 COP</span>
+            <div class="order-actions">
+              <a href="contactanos.html" class="btn-outline-sm">Consultar estado</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Pedido 3: Entregado -->
+        <article class="order-card" data-status="entregado" data-search="ENR-2026-0094 SERV-77210455 Luffy Cuadro Madera">
+          <div class="order-card-header">
+            <div class="order-meta-group">
+              <div class="meta-item">
+                <span class="meta-label">Pedido</span>
+                <span class="meta-value">#ENR-2026-0094</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Fecha</span>
+                <span class="meta-value">02 dic 2026</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Número de guía</span>
+                <span class="meta-value guide">SERV-77210455</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Total (COP)</span>
+                <span class="meta-value">$52.000</span>
+              </div>
+            </div>
+            <span class="status-badge status-entregado">● Entregado</span>
+          </div>
+
+          <div class="order-card-body">
+            <div class="tracking-steps">
+              <div class="track-step completed">
+                <span class="step-dot">✓</span>
+                <span>Confirmado</span>
+              </div>
+              <div class="track-step completed">
+                <span class="step-dot">✓</span>
+                <span>En preparación</span>
+              </div>
+              <div class="track-step completed">
+                <span class="step-dot">✓</span>
+                <span>Enviado</span>
+              </div>
+              <div class="track-step completed">
+                <span class="step-dot">✓</span>
+                <span>Entregado</span>
+              </div>
+            </div>
+
+            <div class="order-products">
+              <div class="order-product-row">
+                <img src="elementos/luffy.jpg" alt="Luffy cuadro de madera grabado láser">
+                <div class="order-product-info">
+                  <div class="order-product-name">Luffy cuadro de madera grabado láser</div>
+                  <div class="order-product-meta">Categoría: Decoración · Cantidad: 1</div>
+                </div>
+                <span class="order-product-price">$40.000</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="order-card-footer">
+            <span>Entregado el <strong>05 dic 2026</strong> · Transportadora: <strong>Servientrega</strong></span>
+            <div class="order-actions">
+              <a href="producto21.html" class="btn-outline-sm">Volver a comprar</a>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+      <div class="empty-orders" id="emptyOrders">
+        No se encontraron pedidos que coincidan con tu búsqueda o filtro.
+      </div>
+    </main>
+
+    <!-- Franja derecha decorativa -->
+    <div class="edge-background"></div>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const tabs = document.querySelectorAll('.tab-btn');
+      const cards = document.querySelectorAll('.order-card');
+      const searchInput = document.getElementById('searchOrderInput');
+      const emptyMsg = document.getElementById('emptyOrders');
+      let currentFilter = 'todos';
+
+      const applyFilters = () => {
+        const query = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+          const status = card.dataset.status;
+          const text = (card.dataset.search + ' ' + card.textContent).toLowerCase();
+          const matchesStatus = currentFilter === 'todos' || status === currentFilter;
+          const matchesQuery = !query || text.includes(query);
+
+          if (matchesStatus && matchesQuery) {
+            card.style.display = 'block';
+            visibleCount++;
+          } else {
+            card.style.display = 'none';
+          }
+        });
+
+        emptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+      };
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          currentFilter = tab.dataset.filter;
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+    });
+  </script>
+
+</body>
+</html>

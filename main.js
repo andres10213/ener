@@ -451,11 +451,48 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // ============================
-    // 9. MODO OSCURO (DARK MODE)
+    // 9. MODO OSCURO (PESTAÑA LATERAL)
     // ============================
+    const darkModeStyle = document.createElement('style');
+    darkModeStyle.textContent = `
+        #btnDarkMode {
+            position: fixed !important;
+            top: 50% !important;
+            right: 0 !important;
+            bottom: auto !important;
+            left: auto !important;
+            transform: translateY(-50%) !important;
+            width: 38px !important;
+            height: 44px !important;
+            border-radius: 10px 0 0 10px !important;
+            border: 1.5px solid #A855F7 !important;
+            border-right: none !important;
+            background-color: #1d1d1d !important;
+            color: #ffffff !important;
+            font-size: 18px !important;
+            cursor: pointer !important;
+            z-index: 999 !important;
+            box-shadow: -2px 2px 10px rgba(0, 0, 0, 0.3) !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            transition: width 0.2s ease, background-color 0.2s ease !important;
+        }
+        #btnDarkMode:hover {
+            width: 46px !important;
+        }
+        body.dark-mode #btnDarkMode {
+            background-color: #ffffff !important;
+            color: #111111 !important;
+        }
+    `;
+    document.head.appendChild(darkModeStyle);
+
     const darkModeBtn = document.createElement('button');
     darkModeBtn.id = 'btnDarkMode';
+    darkModeBtn.type = 'button';
     darkModeBtn.setAttribute('aria-label', 'Cambiar modo oscuro');
+    darkModeBtn.title = 'Cambiar tema claro/oscuro';
     document.body.appendChild(darkModeBtn);
 
     const applyDarkMode = (isDark) => {
@@ -472,4 +509,111 @@ document.addEventListener("DOMContentLoaded", () => {
         localStorage.setItem('darkMode', isDark);
     });
 
+    // ============================
+    // 10. INDICADOR DE SECCIÓN ACTUAL
+    // ============================
+    const currentPage = decodeURIComponent(window.location.pathname.split('/').pop()).toLowerCase();
+    const sectionInfo = {
+        'mujer.html': {
+            breadcrumb: 'Inicio / Mujer',
+            title: 'Sección Mujer',
+            subtitle: 'Ropa alternativa, prendas estampadas y accesorios'
+        },
+        'hombre.html': {
+            breadcrumb: 'Inicio / Hombre',
+            title: 'Sección Hombre',
+            subtitle: 'Moda alternativa, buzos y camisetas de cultura geek y metal'
+        },
+        'decoracion.html': {
+            breadcrumb: 'Inicio / Decoración',
+            title: 'Sección Decoración',
+            subtitle: 'Cuadros en madera láser, lámparas y coleccionables 3D'
+        }
+    };
+
+    const targetGrid = document.getElementById('productGrid') || document.querySelector('.product-grid');
+
+    if (sectionInfo[currentPage] && targetGrid) {
+        const info = sectionInfo[currentPage];
+
+        const sectionStyle = document.createElement('style');
+        sectionStyle.textContent = `
+            .section-indicator {
+                display: flex;
+                align-items: baseline;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 8px;
+                margin: 0 0 18px 0;
+                padding: 10px 16px;
+                background-color: #ffffff;
+                border-left: 5px solid #4b2359;
+                border-radius: 4px;
+                box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+            }
+            .section-indicator-left {
+                display: flex;
+                align-items: baseline;
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+            .section-indicator h2 {
+                font-size: 20px;
+                font-weight: bold;
+                color: #1d1d1d;
+                margin: 0;
+            }
+            .section-indicator p {
+                font-size: 13px;
+                color: #555555;
+                margin: 0;
+            }
+            .section-breadcrumb {
+                font-size: 12px;
+                font-weight: bold;
+                color: #4b2359;
+            }
+            body.dark-mode .section-indicator {
+                background-color: #1e1e1e;
+                border-left-color: #a855f7;
+                box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+            }
+            body.dark-mode .section-indicator h2 {
+                color: #ffffff;
+            }
+            body.dark-mode .section-indicator p {
+                color: #bbbbbb;
+            }
+            body.dark-mode .section-breadcrumb {
+                color: #c084fc;
+            }
+            .category-nav .nav-btn.active-section {
+                background: linear-gradient(180deg, #6d28d9 0%, #4b2359 100%);
+                border-color: #c084fc;
+                box-shadow: 0 0 8px rgba(168, 85, 247, 0.45);
+            }
+        `;
+        document.head.appendChild(sectionStyle);
+
+        const bannerDiv = document.createElement('div');
+        bannerDiv.className = 'section-indicator';
+        bannerDiv.innerHTML = `
+            <div class="section-indicator-left">
+                <h2>${info.title}</h2>
+                <p>${info.subtitle}</p>
+            </div>
+            <span class="section-breadcrumb">${info.breadcrumb}</span>
+        `;
+
+        targetGrid.parentNode.insertBefore(bannerDiv, targetGrid);
+
+        // Resalta el botón de la sección actual en el menú
+        document.querySelectorAll('.category-nav .nav-btn').forEach(link => {
+            const href = (link.getAttribute('href') || '').toLowerCase();
+            if (href === currentPage) {
+                link.classList.add('active-section');
+            }
+        });
+    }
+    
 });
