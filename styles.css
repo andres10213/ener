@@ -450,14 +450,40 @@ body {
 }
 
 @media (max-width: 680px) {
+  body {
+    padding: 10px 12px;
+  }
+
   .top-header {
-    flex-direction: column;
+    flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .top-left,
+  .top-right {
+    gap: 8px;
+    padding-top: 0;
+  }
+
+  .icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .btn-login,
+  .btn-register {
+    padding: 5px 10px;
+    font-size: 12px;
   }
 
   .main-banner {
-    width: 40%;
-    height: 100px;
+    order: -1;
+    flex: 1 0 100%;
+    height: 95px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -470,24 +496,40 @@ body {
     object-fit: contain;
   }
 
+  /* Menú de categorías en una sola fila desplazable (no se apila) */
   .category-nav {
-    grid-template-columns: repeat(2, 1fr);
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 8px;
+    margin: 6px 0 10px 0;
+    padding: 2px 0 6px 0;
+    -webkit-overflow-scrolling: touch;
   }
 
-  /* Centra el botón "Contactanos!" con el mismo ancho que los demás */
-  .category-nav .nav-btn:last-child {
-    grid-column: 1 / -1;
-    width: calc(50% - 7px);
-    justify-self: center;
+  .category-nav .nav-btn {
+    flex: 0 0 auto;
+    padding: 6px 12px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .search-section {
+    gap: 12px;
+    margin-bottom: 12px;
+    padding-left: 0;
   }
 
   .product-grid {
     grid-template-columns: repeat(1, 1fr);
+    gap: 12px;
   }
+
   .product-grid.list-view .product-image-container {
     width: 100px;
     height: 100px;
   }
+
   .product-grid.list-view .product-info {
     flex-direction: column;
     align-items: flex-start;
@@ -495,8 +537,30 @@ body {
     padding: 12px 14px;
     gap: 10px;
   }
+
   .product-grid.list-view .product-title {
     font-size: 13px;
+  }
+
+  .category-nav .nav-btn:first-child {
+    display: none;
+  }
+
+  /* Distribuye los 4 botones restantes en una sola fila sin cortarse */
+  .category-nav {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 6px;
+    margin: 6px 0 10px 0;
+    padding: 0;
+  }
+
+  .category-nav .nav-btn {
+    flex: 1 1 auto;
+    padding: 6px 4px;
+    font-size: 11px;
+    white-space: nowrap;
   }
 }
 /* ============================
